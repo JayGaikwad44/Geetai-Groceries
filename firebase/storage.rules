@@ -1,0 +1,7 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Only server-issued download links for catalog photos are public.
+    match /{path=**} { allow read, write: if false; }
+  }
+}
